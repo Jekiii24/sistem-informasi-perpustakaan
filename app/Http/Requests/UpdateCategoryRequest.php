@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCategoryRequest extends FormRequest
 {
@@ -16,7 +17,7 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|unique:categories,name,'.$this->route('category')->id,
+            'name' => ['required', 'string', Rule::unique('categories', 'name')->ignore($this->route('category'))],
             'description' => 'nullable|string',
         ];
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreBookRequest extends FormRequest
 {
@@ -18,7 +19,7 @@ class StoreBookRequest extends FormRequest
         return [
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string',
-            'isbn' => 'required|string|unique:books',
+            'isbn' => ['required', 'string', Rule::unique('books', 'isbn')],
             'author' => 'required|string',
             'publisher' => 'required|string',
             'stock' => 'required|integer|min:0',
