@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateUserRequest extends FormRequest
 {
@@ -17,7 +18,7 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,'.$this->route('user'),
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($this->route('user'))],
             'role' => 'required|in:admin,petugas',
         ];
     }
