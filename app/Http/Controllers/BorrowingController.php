@@ -82,11 +82,15 @@ class BorrowingController extends Controller implements HasMiddleware
             return back()->withErrors('Peminjaman sudah dikembalikan');
         }
 
+                $borrowing->load(['details.book', 'member']);
+
         return view('borrowings.return', compact('borrowing'));
     }
 
     public function storeReturn(Borrowing $borrowing)
     {
+        $borrowing->load('details.book');
+
         if ($borrowing->status === 'returned') {
             return back()->withErrors('Peminjaman sudah dikembalikan');
         }
